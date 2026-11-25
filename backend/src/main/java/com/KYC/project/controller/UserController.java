@@ -35,10 +35,5 @@ public class UserController {
         return "Hello " + username + "you are "+role;
     }
 
-    @PostMapping("/register")
-    public String addUser(@RequestBody UserRequestdto userRequestdto){
-        System.out.println(userRequestdto.getRole().getRolename());
-       UserResponsedto userResponsedto = userService.addUser(userRequestdto);
-    return "User added with Role "+userResponsedto.getRole().getRolename();
-    }
+
 }

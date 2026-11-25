@@ -18,10 +18,14 @@ import org.springframework.security.oauth2.jwt.*;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationConverter;
 import org.springframework.security.oauth2.server.resource.authentication.JwtGrantedAuthoritiesConverter;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.CorsConfigurationSource;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
 import javax.crypto.SecretKey;
 import javax.crypto.spec.SecretKeySpec;
 import java.util.Base64;
+import java.util.List;
 
 @Configuration
 public class SecurityConfig {
@@ -50,10 +54,14 @@ public PasswordEncoder passwordEncoder() {
             DaoAuthenticationProvider provider,
             JwtAuthenticationConverter jwtAuthenticationConverter){
         httpSecurity.csrf(csrf->csrf.disable())
-                .httpBasic(Customizer.withDefaults())// http basic
+                .httpBasic(Customizer.withDefaults());// http basic
+        httpSecurity
+                .cors(cors ->
+                        cors.configurationSource(corsConfigurationSource()))
                 .authorizeHttpRequests(auth ->
-                                auth.requestMatchers("/api/users/register",
-                                                "/auth/login").permitAll()
+                        auth.requestMatchers("/auth/**", "/error").permitAll()
+                                        .requestMatchers("/student/**").hasRole("STUDENT")
+                                        .requestMatchers("/organizer/**").hasRole("ORGANIZER")
                                         .anyRequest().authenticated()
 
                 )
@@ -145,10 +153,31 @@ public PasswordEncoder passwordEncoder() {
 
         return decoder;
     }
+//    CORS configutration
+@Bean
+public CorsConfigurationSource corsConfigurationSource() {
 
+    CorsConfiguration configuration = new CorsConfiguration();
 
+    configuration.setAllowedOrigins(
+            List.of("http://localhost:5173")
+    );
 
+    configuration.setAllowedMethods(
+            List.of("GET", "POST", "PUT", "DELETE", "OPTIONS")
+    );
 
+    configuration.setAllowedHeaders(
+            List.of("Authorization", "Content-Type")
+    );
+
+    UrlBasedCorsConfigurationSource source =
+            new UrlBasedCorsConfigurationSource();
+
+    source.registerCorsConfiguration("/**", configuration);
+
+    return source;
+}
 
 
 

@@ -2,7 +2,10 @@ package com.KYC.project.controller;
 
 import com.KYC.project.dto.LoginRequestdto;
 import com.KYC.project.dto.LoginResponsedto;
+import com.KYC.project.dto.UserRequestdto;
+import com.KYC.project.dto.UserResponsedto;
 import com.KYC.project.service.JwtService;
+import com.KYC.project.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -20,6 +23,9 @@ public class AuthController {
     private AuthenticationManager authenticationManager;
 
     @Autowired
+    private UserService userService;
+
+    @Autowired
     private JwtService jwtService;
 
     @PostMapping("/login")
@@ -34,4 +40,10 @@ public class AuthController {
     String token =jwtService.generateToken(authentication);
     return new LoginResponsedto(token);
    }
+    @PostMapping("/register")
+    public String addUser(@RequestBody UserRequestdto userRequestdto){
+        System.out.println(userRequestdto.getRole().getRolename());
+        UserResponsedto userResponsedto = userService.addUser(userRequestdto);
+        return "User added with Role "+userResponsedto.getRole().getRolename();
+    }
 }
