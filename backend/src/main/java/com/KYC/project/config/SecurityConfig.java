@@ -156,16 +156,20 @@ public CorsConfigurationSource corsConfigurationSource() {
     CorsConfiguration configuration = new CorsConfiguration();
 
     configuration.setAllowedOrigins(
-            List.of("http://localhost:5173")
+            List.of("https://knowyourcampus-three.vercel.app")
     );
 
     configuration.setAllowedMethods(
-            List.of("GET", "POST", "PUT", "DELETE", "OPTIONS")
+            List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS")
     );
 
     configuration.setAllowedHeaders(
-            List.of("Authorization", "Content-Type")
+            List.of("Authorization", "Content-Type", "Accept")
     );
+
+    configuration.setAllowCredentials(false);
+
+    configuration.setMaxAge(3600L);
 
     UrlBasedCorsConfigurationSource source =
             new UrlBasedCorsConfigurationSource();
