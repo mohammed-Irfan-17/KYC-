@@ -19,7 +19,7 @@ import {
 } from "@tabler/icons-react";
 
 function signup() {
-  const [role, setRole] = useState("STUDENT");
+  const [role, setRole] = useState("Student");
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -254,7 +254,7 @@ function signup() {
                     className={
                       role === "STUDENT" ? "role-option active" : "role-option"
                     }
-                    onClick={() => setRole("STUDENT")}
+                    onClick={() => setRole("Student")}
                   >
                     <span className="role-option__icon">
                       <IconSchool size={17} />
@@ -268,11 +268,11 @@ function signup() {
                   <button
                     type="button"
                     className={
-                      role === "ORGANIZER"
+                      role === "Organizer"
                         ? "role-option active"
                         : "role-option"
                     }
-                    onClick={() => setRole("ORGANIZER")}
+                    onClick={() => setRole("Organizer")}
                   >
                     <span className="role-option__icon">
                       <IconBuildingCommunity size={17} />

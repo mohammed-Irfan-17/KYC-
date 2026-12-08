@@ -175,28 +175,7 @@ public CorsConfigurationSource corsConfigurationSource() {
     return source;
 }
 
-//    @Bean
-//    public CommandLineRunner migratePasswords(
-//            UserRepository userRepository,
-//            PasswordEncoder passwordEncoder) {
-//
-//        return args -> {
-//
-//            List<User> users = userRepository.findAll();
-//
-//            for (User user : users) {
-//
-//                String encodedPassword =
-//                        passwordEncoder.encode(user.getPassword());
-//
-//                user.setPassword(encodedPassword);
-//            }
-//
-//            userRepository.saveAll(users);
-//
-//            System.out.println("All passwords hashed successfully!");
-//        };
-//    }
+
 
 
 
