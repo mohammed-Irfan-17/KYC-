@@ -875,3 +875,171 @@
     transform: none !important;
   }
 }
+
+
+/* ======================================
+   MOBILE EVENT CARD IMPROVEMENTS
+====================================== */
+
+/* Better event card structure */
+.organizer-dashboard-page .recent-event {
+  padding: 16px;
+  border-radius: 16px;
+  background: #151618;
+  border: 1px solid #292929;
+  gap: 14px;
+}
+
+.organizer-dashboard-page .recent-event:hover {
+  border-color: rgba(255, 201, 40, 0.4);
+  background: #191a1c;
+}
+
+/* Date badge */
+.organizer-dashboard-page .recent-date {
+  width: 54px;
+  height: 54px;
+  flex: 0 0 54px;
+  border-radius: 12px;
+  background: rgba(255, 201, 40, 0.09);
+  border: 1px solid rgba(255, 201, 40, 0.28);
+}
+
+.organizer-dashboard-page .recent-date--tba {
+  background: rgba(255, 201, 40, 0.06);
+}
+
+.organizer-dashboard-page .recent-date--tba span {
+  font-size: 12px;
+}
+
+.organizer-dashboard-page .recent-date--tba strong {
+  font-size: 17px;
+}
+
+/* Event title */
+.organizer-dashboard-page .recent-info__title {
+  font-size: 16px;
+  line-height: 1.45;
+  font-weight: 700;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* Location */
+.organizer-dashboard-page .recent-info small {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Status badge */
+.organizer-dashboard-page .status-pill {
+  padding: 5px 11px;
+  min-height: 27px;
+  font-size: 10px;
+}
+
+/* Manage and applicants buttons */
+.organizer-dashboard-page .quick-link {
+  min-height: 34px;
+  padding: 6px 12px;
+  border-radius: 9px;
+  font-size: 12px;
+}
+
+/* ======================================
+   MOBILE LAYOUT
+====================================== */
+
+@media (max-width: 600px) {
+
+  .organizer-dashboard-page .dashboard-events,
+  .organizer-dashboard-page .dashboard-registration {
+    padding: 18px 14px;
+    border-radius: 18px;
+  }
+
+  .organizer-dashboard-page .section-row {
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+
+  .organizer-dashboard-page .section-row h2 {
+    font-size: 18px;
+  }
+
+  .organizer-dashboard-page .section-row p {
+    font-size: 12px;
+  }
+
+  .organizer-dashboard-page .section-icon-badge {
+    width: 42px;
+    height: 42px;
+  }
+
+  .organizer-dashboard-page .recent-events-list {
+    gap: 12px;
+  }
+
+  .organizer-dashboard-page .recent-event {
+    padding: 15px;
+    gap: 12px;
+  }
+
+  .organizer-dashboard-page .recent-event__main {
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .organizer-dashboard-page .recent-info {
+    gap: 7px;
+  }
+
+  .organizer-dashboard-page .recent-info__title {
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .organizer-dashboard-page .recent-event__aside {
+    padding-top: 12px;
+    border-top: 1px solid #292929;
+    gap: 10px;
+  }
+
+  .organizer-dashboard-page .recent-event__links {
+    gap: 7px;
+  }
+
+  .organizer-dashboard-page .quick-link {
+    min-height: 36px;
+    padding: 7px 11px;
+  }
+
+  .organizer-dashboard-page .applicant-chip {
+    font-size: 11px;
+  }
+}
+
+/* Small phones */
+@media (max-width: 380px) {
+
+  .organizer-dashboard-page .recent-event {
+    padding: 12px;
+  }
+
+  .organizer-dashboard-page .recent-date {
+    width: 46px;
+    height: 46px;
+    flex-basis: 46px;
+  }
+
+  .organizer-dashboard-page .recent-info__title {
+    font-size: 14px;
+  }
+
+  .organizer-dashboard-page .quick-link {
+    font-size: 11px;
+    padding: 6px 9px;
+  }
+}

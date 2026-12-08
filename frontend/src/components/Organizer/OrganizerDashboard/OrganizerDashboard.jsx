@@ -275,20 +275,36 @@ export default function OrganizerDashboard() {
                 const isPublished = event.status === "PUBLISHED";
                 const appCount = applicantCounts[event.id];
                 const statusLower = (event.status || "draft").toLowerCase();
+                const hasStartDate =
+                     event.startTime &&
+                         !Number.isNaN(new Date(event.startTime).getTime());
 
                 return (
                   <div className="recent-event" key={event.id}>
                     <div className="recent-event__main">
-                      <div className="recent-date">
-                        <span>
-                          {formatDate(event.startTime, {
-                            month: "short",
-                          }).toUpperCase()}
-                        </span>
-                        <strong>
-                          {formatDate(event.startTime, { day: "2-digit" })}
-                        </strong>
+                      
+                      <div className={`recent-date ${!hasStartDate ? "recent-date--tba" : ""}`}>
+                        {hasStartDate ? (
+                          <>
+                            <span>
+                              {formatDate(event.startTime, {
+                                month: "short",
+                              }).toUpperCase()}
+                            </span>
+                            <strong>
+                              {formatDate(event.startTime, {
+                                day: "2-digit",
+                              })}
+                            </strong>
+                          </>
+                        ) : (
+                          <>
+                            <span>TBA</span>
+                            <strong>--</strong>
+                          </>
+                        )}
                       </div>
+
                       <div className="recent-info">
                         <Link
                           className="recent-info__title"
