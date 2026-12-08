@@ -1,7 +1,10 @@
 package com.KYC.project.config;
 
+import com.KYC.project.entity.User;
+import com.KYC.project.repository.UserRepository;
 import com.KYC.project.service.CustomUserDetailsService;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -29,14 +32,11 @@ import java.util.List;
 
 @Configuration
 public class SecurityConfig {
-//    @Bean
-//    public PasswordEncoder passwordEncoder(){
-//        return new BCryptPasswordEncoder();
-//    }
-@Bean//testing only
-public PasswordEncoder passwordEncoder() {
-    return NoOpPasswordEncoder.getInstance();
-}
+    @Bean
+    public PasswordEncoder passwordEncoder(){
+        return new BCryptPasswordEncoder();
+    }
+
 
     @Bean
     public DaoAuthenticationProvider authenticationProvider(
@@ -127,24 +127,20 @@ public PasswordEncoder passwordEncoder() {
     @Bean
     public JwtEncoder jwtEncoder(
             SecretKey secretKey) {
-
         return NimbusJwtEncoder
                 .withSecretKey(secretKey)
                 .algorithm(MacAlgorithm.HS256)
                 .build();
     }
-
     @Bean
     public JwtDecoder jwtDecoder(
             SecretKey secretKey,
             @Value("${jwt.issuer}") String issuer) {
-
         NimbusJwtDecoder decoder =
                 NimbusJwtDecoder
                         .withSecretKey(secretKey)
                         .macAlgorithm(MacAlgorithm.HS256)
                         .build();
-
         decoder.setJwtValidator(
                 JwtValidators.createDefaultWithIssuer(
                         issuer
@@ -178,6 +174,29 @@ public CorsConfigurationSource corsConfigurationSource() {
 
     return source;
 }
+
+//    @Bean
+//    public CommandLineRunner migratePasswords(
+//            UserRepository userRepository,
+//            PasswordEncoder passwordEncoder) {
+//
+//        return args -> {
+//
+//            List<User> users = userRepository.findAll();
+//
+//            for (User user : users) {
+//
+//                String encodedPassword =
+//                        passwordEncoder.encode(user.getPassword());
+//
+//                user.setPassword(encodedPassword);
+//            }
+//
+//            userRepository.saveAll(users);
+//
+//            System.out.println("All passwords hashed successfully!");
+//        };
+//    }
 
 
 

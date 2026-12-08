@@ -1,16 +1,16 @@
 package com.KYC.project.entity;
-import jakarta.validation.constraints.*;
+
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import org.antlr.v4.runtime.misc.NotNull;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
-import java.security.KeyStore;
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Entity
 @Setter
@@ -23,41 +23,35 @@ public class Event {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Size(max = 100, message= "Event name cannot exceed 100 characters")
-    @Column(nullable = false, length = 100)
+    // Drafts may leave most fields empty; publish flow validates required values.
+    @Column(nullable = true, length = 100)
     private String name;
 
-
-    @Size(max = 200, message = "Short description cannot exceed 200 characters")
-    @Column(length = 200)
+    @Column(nullable = true, length = 200)
     private String shortDescription;
 
-    @NotBlank(message = "Description is required")
-    @Column(nullable = false, columnDefinition = "TEXT")
+    @Column(nullable = true, columnDefinition = "TEXT")
     private String description;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
+    @Column(nullable = true)
     private EventType eventType;
 
     @Size(max = 255)
-    @Column(nullable = false)
-    private String Location;
+    @Column(name = "location", nullable = true)
+    private String location;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "created_by", nullable = false)
+    @JoinColumn(name = "created_by")
     private User createdBy;
 
-    @NotNull
-    @Column(nullable = false)
+    @Column(nullable = true)
     private LocalDateTime startTime;
 
-    @NotNull
-    @Column(nullable = false)
+    @Column(nullable = true)
     private LocalDateTime endTime;
 
-    @NotNull
-    @Column(nullable = false)
+    @Column(nullable = true)
     private LocalDateTime registerDeadline;
 
     @Enumerated(EnumType.STRING)
@@ -65,14 +59,43 @@ public class Event {
     private Status status;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
+    @Column(nullable = true)
+    private EventStatus eventStatus;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = true)
     private Modes mode;
 
     @CreationTimestamp
     private LocalDateTime createdAt;
+
     @UpdateTimestamp
     private LocalDateTime updatedAt;
 
+    @ManyToMany(mappedBy = "savedEvents")
+    private List<User> allstudents;
 
+    private String eventImageUrl;
 
+    private String eventImagePublicId;
+
+    @PrePersist
+    @PreUpdate
+    public void syncEventStatus() {
+        this.eventStatus = resolveEventStatus(this);
+    }
+
+    public static EventStatus resolveEventStatus(Event event) {
+        if (event.getStatus() == Status.CANCELLED) {
+            return EventStatus.CANCELLED;
+        }
+        LocalDateTime now = LocalDateTime.now();
+        if (event.getEndTime() != null && now.isAfter(event.getEndTime())) {
+            return EventStatus.ENDED;
+        }
+        if (event.getStartTime() != null && !now.isBefore(event.getStartTime())) {
+            return EventStatus.LIVE;
+        }
+        return EventStatus.UPCOMING;
+    }
 }

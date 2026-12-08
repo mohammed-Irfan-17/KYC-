@@ -1,0 +1,608 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap");
+
+/* =========================================
+   KNOWYOURCAMPUS - PREMIUM STUDENT PROFILE
+   Black + Sunshine Gold Glassmorphic Theme
+========================================= */
+
+.student-profile-page {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--text-main, #f5f2ea);
+  line-height: 1.6;
+}
+
+.student-profile-page h1,
+.student-profile-page h2,
+.student-profile-page h3 {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+
+/* SMOOTH SCROLL REVEAL */
+.student-profile-page .kyc-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.student-profile-page .kyc-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* HEADING & KICKERS */
+.student-profile-page .page-heading {
+  margin-bottom: 32px;
+}
+
+.student-profile-page .eyebrow {
+  display: inline-block;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold, #ffc928);
+  margin-bottom: 10px;
+}
+
+.student-profile-page .page-heading h1 {
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 10px;
+}
+
+.student-profile-page .page-heading p {
+  font-size: 17px;
+  color: var(--text-secondary, #a5a5a5);
+  margin: 0;
+}
+
+/* BUTTONS */
+.student-profile-page .button {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  min-height: 46px;
+  padding: 12px 24px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid transparent;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.student-profile-page .button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.student-profile-page .button-primary {
+  background: var(--gold, #ffc928);
+  color: #080909;
+  box-shadow: 0 0 24px rgba(255, 201, 40, 0.22);
+}
+
+.student-profile-page .button-primary:hover:not(:disabled) {
+  background: var(--amber, #e5a817);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(255, 201, 40, 0.35);
+}
+
+/* TWO-COLUMN WORKSPACE LAYOUT */
+.student-profile-page .profile-layout {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+/* =========================================
+   LEFT: LIVE PROFILE SHOWCASE CARD
+========================================= */
+
+.student-profile-page .profile-intro {
+  border-radius: 20px;
+  background: rgba(17, 18, 20, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 201, 40, 0.22);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+  position: sticky;
+  top: 84px;
+}
+
+.student-profile-page .profile-banner {
+  height: 92px;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255, 201, 40, 0.32), transparent 65%),
+    linear-gradient(135deg, rgba(255, 201, 40, 0.14) 0%, rgba(17, 18, 20, 0.95) 100%);
+  border-bottom: 1px solid rgba(255, 201, 40, 0.16);
+}
+
+.student-profile-page .profile-intro__inner {
+  padding: 0 24px 26px;
+}
+
+.student-profile-page .profile-avatar-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-top: -44px;
+  margin-bottom: 16px;
+}
+
+.student-profile-page .avatar {
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: #17181b;
+  border: 3px solid #080909;
+  box-shadow: 0 0 0 2px rgba(255, 201, 40, 0.55);
+  color: var(--gold, #ffc928);
+  flex-shrink: 0;
+}
+
+.student-profile-page .avatar-photo {
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.student-profile-page .role-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 201, 40, 0.12);
+  border: 1px solid rgba(255, 201, 40, 0.3);
+  color: var(--gold, #ffc928);
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.student-profile-page .role-pill__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold, #ffc928);
+  box-shadow: 0 0 10px var(--gold, #ffc928);
+}
+
+.student-profile-page .profile-name {
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--text-main, #f5f2ea);
+  overflow-wrap: anywhere;
+}
+
+.student-profile-page .profile-headline {
+  color: var(--text-secondary, #a5a5a5);
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 6px 0 0;
+}
+
+.student-profile-page .year-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 12px;
+  padding: 6px 12px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #e4e1d8;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.student-profile-page .year-badge svg {
+  color: var(--gold, #ffc928);
+}
+
+.student-profile-page .profile-bio-preview {
+  margin: 14px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  color: #c8c5bd;
+  font-size: 14px;
+  line-height: 1.6;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* PROFILE STRENGTH BAR */
+.student-profile-page .profile-strength {
+  margin-top: 18px;
+  padding: 13px 14px;
+  border-radius: 12px;
+  background: rgba(27, 28, 31, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.student-profile-page .profile-strength__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary, #a5a5a5);
+  margin-bottom: 8px;
+}
+
+.student-profile-page .profile-strength__head strong {
+  color: var(--gold, #ffc928);
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+.student-profile-page .profile-strength__track {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.student-profile-page .profile-strength__fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #e5a817 0%, #ffc928 100%);
+  box-shadow: 0 0 12px rgba(255, 201, 40, 0.45);
+  transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* SKILL CHIPS */
+.student-profile-page .profile-skills-box {
+  margin-top: 18px;
+}
+
+.student-profile-page .profile-mini-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted, #858585);
+  margin-bottom: 9px;
+}
+
+.student-profile-page .skill-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.student-profile-page .skill-chip {
+  padding: 5px 11px;
+  border-radius: 8px;
+  background: rgba(255, 201, 40, 0.09);
+  border: 1px solid rgba(255, 201, 40, 0.24);
+  color: var(--gold, #ffc928);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* SOCIAL LINKS */
+.student-profile-page .profile-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.student-profile-page .social-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 13px;
+  border-radius: 10px;
+  background: rgba(27, 28, 31, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text-main, #f5f2ea);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.student-profile-page .social-chip:hover {
+  border-color: var(--gold, #ffc928);
+  color: var(--gold, #ffc928);
+  transform: translateY(-1px);
+}
+
+/* ACCOUNT IDENTITIES */
+.student-profile-page .profile-identities {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.student-profile-page .account-identity {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.student-profile-page .identity-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: rgba(255, 201, 40, 0.1);
+  border: 1px solid rgba(255, 201, 40, 0.22);
+  color: var(--gold, #ffc928);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.student-profile-page .identity-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.student-profile-page .identity-text small {
+  font-size: 11px;
+  color: var(--text-muted, #858585);
+  line-height: 1.2;
+}
+
+.student-profile-page .identity-text span {
+  font-size: 13px;
+  font-weight: 500;
+  color: #e4e1d8;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   RIGHT: CATEGORIZED FORM CARD
+========================================= */
+
+.student-profile-page .profile-form-card {
+  padding: 30px;
+  border-radius: 20px;
+  background: rgba(17, 18, 20, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 201, 40, 0.18);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.42);
+}
+
+.student-profile-page .section-row {
+  margin-bottom: 24px;
+}
+
+.student-profile-page .section-row h2 {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.student-profile-page .section-row p {
+  margin: 0;
+  font-size: 15px;
+  color: var(--text-secondary, #a5a5a5);
+}
+
+.student-profile-page .inline-notice {
+  margin: 0 0 20px;
+  padding: 12px 14px;
+  background: rgba(255, 201, 40, 0.1);
+  border: 1px solid rgba(255, 201, 40, 0.24);
+  border-radius: 10px;
+  color: #f0d784;
+  font-size: 14px;
+}
+
+.student-profile-page .profile-form-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.student-profile-page .form-section-block {
+  padding: 22px;
+  border-radius: 16px;
+  background: rgba(27, 28, 31, 0.48);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.student-profile-page .form-section-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  color: var(--gold, #ffc928);
+}
+
+.student-profile-page .form-section-title h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-main, #f5f2ea);
+}
+
+.student-profile-page .form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.student-profile-page .field {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #d6d3cb;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.student-profile-page .field-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.student-profile-page .field-label svg {
+  color: var(--gold, #ffc928);
+}
+
+.student-profile-page .field-wide {
+  grid-column: 1 / -1;
+}
+
+.student-profile-page .field input,
+.student-profile-page .field select,
+.student-profile-page .field textarea {
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 10px;
+  background: #16171a;
+  color: var(--text-main, #f5f2ea);
+  padding: 12px 14px;
+  font-family: "Inter", sans-serif;
+  font-size: 15px;
+  resize: vertical;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.student-profile-page .field input::placeholder,
+.student-profile-page .field textarea::placeholder {
+  color: var(--text-muted, #858585);
+}
+
+.student-profile-page .field input:focus,
+.student-profile-page .field select:focus,
+.student-profile-page .field textarea:focus {
+  border-color: var(--gold, #ffc928);
+  box-shadow: 0 0 0 3px rgba(255, 201, 40, 0.14);
+  background: #1b1c20;
+  outline: 0;
+}
+
+/* SUBMIT BAR */
+.student-profile-page .profile-submit-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 6px;
+}
+
+.student-profile-page .profile-submit-hint {
+  font-size: 13px;
+  color: var(--text-secondary, #a5a5a5);
+}
+
+/* LOADING STATE */
+.student-profile-page .loading-state {
+  min-height: 260px;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  color: var(--text-secondary, #a5a5a5);
+  font-size: 15px;
+}
+
+.student-profile-page .loader {
+  height: 28px;
+  width: 28px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 201, 40, 0.18);
+  border-top-color: var(--gold, #ffc928);
+  animation: spin 0.7s linear infinite;
+}
+
+/* =========================================
+   RESPONSIVE BREAKPOINTS (MOBILE & LAPTOP)
+========================================= */
+
+@media (max-width: 1100px) {
+  .student-profile-page .profile-layout {
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: 20px;
+  }
+}
+
+@media (max-width: 820px) {
+  .student-profile-page .profile-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .student-profile-page .profile-intro {
+    position: static;
+  }
+}
+
+@media (max-width: 600px) {
+  .student-profile-page .page-heading h1 {
+    font-size: 32px;
+  }
+
+  .student-profile-page .page-heading p {
+    font-size: 15px;
+  }
+
+  .student-profile-page .profile-intro__inner {
+    padding: 0 18px 22px;
+  }
+
+  .student-profile-page .profile-form-card {
+    padding: 20px 16px;
+  }
+
+  .student-profile-page .form-section-block {
+    padding: 16px;
+  }
+
+  .student-profile-page .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .student-profile-page .field-wide {
+    grid-column: auto;
+  }
+
+  .student-profile-page .profile-submit-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .student-profile-page .profile-submit-bar .button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .student-profile-page .kyc-reveal,
+  .student-profile-page .profile-strength__fill,
+  .student-profile-page .button {
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

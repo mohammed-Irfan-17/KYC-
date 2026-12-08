@@ -1,0 +1,494 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap");
+
+/* =========================================
+   KNOWYOURCAMPUS - ORGANIZER MY EVENTS
+   Black + Sunshine Gold Glassmorphic Theme
+========================================= */
+
+.organizer-events-page {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #f5f2ea;
+  line-height: 1.6;
+}
+
+.organizer-events-page h1,
+.organizer-events-page h2,
+.organizer-events-page h3 {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+
+/* SMOOTH SCROLL REVEAL */
+.organizer-events-page .kyc-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.organizer-events-page .kyc-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* HEADER & KICKER */
+.organizer-events-page .heading-with-action {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 26px;
+}
+
+.organizer-events-page .eyebrow {
+  display: inline-block;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ffc928;
+  margin-bottom: 10px;
+}
+
+.organizer-events-page .page-heading h1 {
+  font-size: clamp(32px, 4vw, 46px);
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 8px;
+}
+
+.organizer-events-page .page-heading p {
+  font-size: 16.5px;
+  color: #a5a5a5;
+  margin: 0;
+}
+
+/* BUTTONS */
+.organizer-events-page .button {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid transparent;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.organizer-events-page .button-primary {
+  background: #ffc928;
+  color: #080909;
+  box-shadow: 0 0 24px rgba(255, 201, 40, 0.22);
+}
+
+.organizer-events-page .button-primary:hover:not(:disabled) {
+  background: #e5a817;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(255, 201, 40, 0.35);
+}
+
+.organizer-events-page .button-outline {
+  background: rgba(17, 18, 20, 0.78);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #f5f2ea;
+  backdrop-filter: blur(8px);
+}
+
+.organizer-events-page .button-outline:hover:not(:disabled) {
+  border-color: #ffc928;
+  color: #ffc928;
+  transform: translateY(-1px);
+}
+
+.organizer-events-page .button-gold-outline {
+  background: rgba(255, 201, 40, 0.1);
+  border-color: rgba(255, 201, 40, 0.32);
+  color: #ffc928;
+}
+
+.organizer-events-page .button-gold-outline:hover:not(:disabled) {
+  background: rgba(255, 201, 40, 0.18);
+  border-color: #ffc928;
+  transform: translateY(-1px);
+}
+
+.organizer-events-page .button-danger {
+  background: rgba(244, 108, 108, 0.08);
+  border-color: rgba(244, 108, 108, 0.3);
+  color: #f18b83;
+}
+
+.organizer-events-page .button-danger:hover:not(:disabled) {
+  background: rgba(244, 108, 108, 0.16);
+  border-color: rgba(244, 108, 108, 0.5);
+  transform: translateY(-1px);
+}
+
+.organizer-events-page .text-action {
+  border: 0;
+  background: none;
+  color: #ffc928;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 5px 0;
+}
+
+.organizer-events-page .text-action:hover {
+  color: #ffdc6f;
+}
+
+/* GLASSMORPHIC SEARCH BAR */
+.organizer-events-page .events-toolbar {
+  margin-bottom: 10px;
+  padding: 12px;
+  border-radius: 16px;
+  background: rgba(17, 18, 20, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 201, 40, 0.18);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.36);
+}
+
+.organizer-events-page .search-field {
+  height: 46px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 10px;
+  background: rgba(27, 28, 31, 0.85);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.organizer-events-page .search-field:hover {
+  border-color: rgba(255, 201, 40, 0.36);
+}
+
+.organizer-events-page .search-field:focus-within {
+  border-color: #ffc928;
+  box-shadow: 0 0 0 3px rgba(255, 201, 40, 0.14);
+  background: #1f2024;
+}
+
+.organizer-events-page .filter-icon {
+  color: #8f8d84;
+  flex-shrink: 0;
+  transition: color 0.2s ease;
+}
+
+.organizer-events-page .search-field:focus-within .filter-icon {
+  color: #ffc928;
+}
+
+.organizer-events-page .search-field input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: #f5f2ea;
+  outline: 0;
+  font-family: "Inter", sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.organizer-events-page .search-field input::placeholder {
+  color: #858585;
+}
+
+.organizer-events-page .search-clear {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #c7c5bd;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.organizer-events-page .search-clear:hover {
+  background: rgba(255, 201, 40, 0.2);
+  color: #ffc928;
+}
+
+/* STATUS TABS (PUBLISHED / DRAFT / CANCELLED) */
+.organizer-events-page .tabs.organizer-tabs {
+  display: flex;
+  gap: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  margin: 22px 0 28px;
+  overflow-x: auto;
+}
+
+.organizer-events-page .tabs.organizer-tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 18px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  background: none;
+  color: #a5a5a5;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.organizer-events-page .tabs.organizer-tabs button:hover {
+  color: #f5f2ea;
+}
+
+.organizer-events-page .tabs.organizer-tabs button.active {
+  border-bottom-color: #ffc928;
+  color: #ffc928;
+}
+
+.organizer-events-page .tabs.organizer-tabs button span {
+  font-size: 12px;
+  font-weight: 700;
+  color: #a5a5a5;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-variant-numeric: tabular-nums;
+}
+
+.organizer-events-page .tabs.organizer-tabs button.active span {
+  background: rgba(255, 201, 40, 0.16);
+  color: #ffc928;
+}
+
+/* EVENT CARDS GRID */
+.organizer-events-page .event-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.organizer-events-page .managed-card-wrap {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.organizer-events-page .event-card {
+  background: rgba(17, 18, 20, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+}
+
+.organizer-events-page .event-card:hover {
+  border-color: rgba(255, 201, 40, 0.42);
+  box-shadow:
+    0 14px 36px rgba(0, 0, 0, 0.45),
+    0 0 24px rgba(255, 201, 40, 0.12);
+}
+
+.organizer-events-page .event-card-title {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  letter-spacing: -0.025em;
+}
+
+/* DISTINCT SEMANTIC STATUS PILLS INSIDE CARD */
+.organizer-events-page .event-card-image .status-pill {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 5px 11px;
+  border-radius: 999px;
+}
+
+.organizer-events-page .event-card-image .status-pill.status-published,
+.organizer-events-page .event-card-image .status-pill.status-live {
+  color: #9be08a !important;
+  background: rgba(16, 185, 129, 0.18) !important;
+  border-color: rgba(52, 211, 153, 0.4) !important;
+}
+
+.organizer-events-page .event-card-image .status-pill.status-draft,
+.organizer-events-page .event-card-image .status-pill.status-upcoming {
+  color: #ffc928 !important;
+  background: rgba(255, 201, 40, 0.18) !important;
+  border-color: rgba(255, 201, 40, 0.42) !important;
+}
+
+.organizer-events-page .event-card-image .status-pill.status-cancelled {
+  color: #eb9690 !important;
+  background: rgba(210, 85, 75, 0.2) !important;
+  border-color: rgba(210, 85, 75, 0.42) !important;
+}
+
+/* CARD MANAGEMENT ACTIONS */
+.organizer-events-page .management-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.organizer-events-page .management-actions .button {
+  flex: 1 1 115px;
+  min-height: 40px;
+  padding: 0 12px;
+  font-size: 13px;
+}
+
+/* EMPTY, BUSY & ERROR STATES */
+.organizer-events-page .empty-state {
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 36px 24px;
+  border: 1px dashed rgba(255, 201, 40, 0.22);
+  border-radius: 18px;
+  background: rgba(17, 18, 20, 0.65);
+  backdrop-filter: blur(10px);
+}
+
+.organizer-events-page .empty-icon {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  color: #ffc928;
+  background: rgba(255, 201, 40, 0.12);
+  border: 1px solid rgba(255, 201, 40, 0.24);
+  border-radius: 14px;
+}
+
+.organizer-events-page .empty-state h3 {
+  font-size: 23px;
+  font-weight: 700;
+  margin: 16px 0 6px;
+}
+
+.organizer-events-page .empty-state p {
+  max-width: 440px;
+  color: #a5a5a5;
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 0 0 20px;
+}
+
+.organizer-events-page .loading-state {
+  min-height: 260px;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  color: #a5a5a5;
+  font-size: 15px;
+}
+
+.organizer-events-page .loader {
+  height: 28px;
+  width: 28px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 201, 40, 0.18);
+  border-top-color: #ffc928;
+  animation: spin 0.7s linear infinite;
+}
+
+.organizer-events-page .error-panel {
+  padding: 16px 20px;
+  border: 1px solid rgba(228, 101, 91, 0.3);
+  background: rgba(228, 101, 91, 0.1);
+  border-radius: 12px;
+  color: #f0a49d;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* =========================================
+   RESPONSIVE BREAKPOINTS (LAPTOP & MOBILE)
+========================================= */
+
+@media (max-width: 1100px) {
+  .organizer-events-page .event-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .organizer-events-page .heading-with-action {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .organizer-events-page .heading-with-action .button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .organizer-events-page .page-heading h1 {
+    font-size: 32px;
+  }
+
+  .organizer-events-page .page-heading p {
+    font-size: 15px;
+  }
+
+  .organizer-events-page .events-toolbar {
+    padding: 10px;
+  }
+
+  .organizer-events-page .tabs.organizer-tabs {
+    gap: 4px;
+    margin: 18px 0 22px;
+  }
+
+  .organizer-events-page .tabs.organizer-tabs button {
+    padding: 11px 12px;
+    font-size: 14px;
+  }
+
+  .organizer-events-page .event-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .organizer-events-page .kyc-reveal,
+  .organizer-events-page .button {
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

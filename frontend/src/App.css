@@ -1,0 +1,119 @@
+/* Global Yellow Ambient Glow & Subtle Grid Backdrop (Applies Across Entire Web-App) */
+body {
+  background-color: #080909;
+  color: var(--text, #f5f2ea);
+  position: relative;
+  min-height: 100vh;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: #080909;
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(255, 201, 40, 0.14) 0%, rgba(255, 201, 40, 0.04) 32%, transparent 62%),
+    radial-gradient(circle at 82% 75%, rgba(229, 168, 23, 0.10) 0%, transparent 55%),
+    linear-gradient(to right, rgba(255, 201, 40, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 201, 40, 0.045) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 64px 64px, 64px 64px;
+}
+
+/* Shared workspace primitives for other pages */
+.gold-icon {
+  color: var(--gold);
+}
+
+.page-content {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 39px clamp(23px, 4.3vw, 64px) 70px;
+  animation: fade-up 0.35s ease both;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 23px;
+  padding: 0 9px;
+  border-radius: 20px;
+  font-size: 9px;
+  letter-spacing: 0.04em;
+  font-weight: 700;
+  color: #b4d5a0;
+  background: rgba(85, 154, 64, 0.13);
+  border: 1px solid rgba(102, 167, 82, 0.18);
+}
+
+.status-draft,
+.status-upcoming {
+  color: #ecc77a;
+  background: rgba(255, 201, 40, 0.12);
+  border-color: rgba(255, 201, 40, 0.25);
+}
+
+.status-live {
+  color: #9be08a;
+  background: rgba(85, 154, 64, 0.18);
+  border-color: rgba(102, 167, 82, 0.35);
+}
+
+.status-ended {
+  color: #b5b3ac;
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.status-cancelled,
+.status-cancelled-organizer {
+  color: #eb9690;
+  background: rgba(210, 85, 75, 0.15);
+  border-color: rgba(210, 85, 75, 0.28);
+}
+
+.status-cancelled-you {
+  color: #f4b777;
+  background: rgba(229, 168, 23, 0.16);
+  border-color: rgba(229, 168, 23, 0.3);
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 760px) {
+  .page-content {
+    padding: 29px 18px 55px;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-content {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+}

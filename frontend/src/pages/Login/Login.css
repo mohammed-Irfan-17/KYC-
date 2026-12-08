@@ -1,0 +1,116 @@
+.login-highlights {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  max-width: 460px;
+  width: 100%;
+  margin-top: 4px;
+}
+
+.login-highlight-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(17, 18, 20, 0.72);
+  border: 1px solid rgba(255, 201, 40, 0.16);
+  backdrop-filter: blur(10px);
+  text-align: left;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.login-highlight-card:hover {
+  transform: translateX(4px);
+  border-color: rgba(255, 201, 40, 0.42);
+}
+
+.login-highlight-card__icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: rgba(255, 201, 40, 0.12);
+  color: var(--auth-gold);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.login-highlight-card strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--auth-heading);
+}
+
+.login-highlight-card span {
+  display: block;
+  font-size: 12px;
+  color: var(--auth-muted);
+  margin-top: 2px;
+}
+
+.auth-success-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  margin-bottom: 18px;
+  border-radius: 12px;
+  background: rgba(255, 201, 40, 0.12);
+  border: 1px solid rgba(255, 201, 40, 0.35);
+  color: var(--auth-gold);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.auth-success-banner svg {
+  flex-shrink: 0;
+}
+
+.auth-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 4px 0 18px;
+}
+
+.auth-remember {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--auth-muted);
+  font-size: 13px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.auth-remember input {
+  accent-color: var(--auth-gold);
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
+}
+
+.auth-forgot {
+  border: none;
+  background: none;
+  color: var(--auth-gold);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 0;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.auth-forgot:hover {
+  color: var(--auth-gold-hover);
+  text-decoration: underline;
+}
+
+@media (max-width: 960px) {
+  .login-highlights {
+    display: none;
+  }
+}

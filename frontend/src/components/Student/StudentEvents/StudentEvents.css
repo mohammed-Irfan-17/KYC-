@@ -1,0 +1,1221 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap");
+
+/* StudentEvents – completely self-contained styling aligned with Landing Page */
+
+.student-events-page {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--text-main, #f5f2ea);
+  line-height: 1.6;
+}
+
+.student-events-page h1,
+.student-events-page h2,
+.student-events-page h3,
+.student-events-page .modal-card h2,
+.student-events-page .detail-hero h1,
+.student-events-page .detail-aside h2 {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+
+/* SMOOTH SCROLL REVEAL ANIMATIONS */
+.student-events-page .kyc-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.student-events-page .kyc-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* HEADINGS & KICKERS */
+.student-events-page .page-heading {
+  margin-bottom: 32px;
+}
+
+.student-events-page .eyebrow,
+.student-events-page .section-kicker {
+  display: inline-block;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold, #ffc928);
+  margin-bottom: 10px;
+}
+
+.student-events-page .page-heading h1 {
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 10px;
+}
+
+.student-events-page .page-heading p {
+  font-size: 17px;
+  color: var(--text-secondary, #a5a5a5);
+  margin: 0;
+}
+
+.student-events-page .section-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.student-events-page .section-row h2 {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.student-events-page .section-row p {
+  margin: 0;
+  font-size: 15px;
+  color: var(--text-secondary, #a5a5a5);
+}
+
+/* BUTTONS (MATCHING LANDING PAGE .kyc-btn) */
+.student-events-page .button {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  min-height: 46px;
+  padding: 12px 22px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid transparent;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.student-events-page .button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.student-events-page .button-primary {
+  background: var(--gold, #ffc928);
+  color: #080909;
+  box-shadow: 0 0 24px rgba(255, 201, 40, 0.22);
+}
+
+.student-events-page .button-primary:hover:not(:disabled) {
+  background: var(--amber, #e5a817);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(255, 201, 40, 0.35);
+}
+
+.student-events-page .button-outline {
+  background: rgba(17, 18, 20, 0.78);
+  border-color: var(--border, #292929);
+  color: var(--text-main, #f5f2ea);
+  backdrop-filter: blur(8px);
+}
+
+.student-events-page .button-outline:hover:not(:disabled) {
+  border-color: var(--gold, #ffc928);
+  color: var(--gold, #ffc928);
+  transform: translateY(-2px);
+}
+
+.student-events-page .button-danger {
+  background: rgba(244, 108, 108, 0.06);
+  border-color: rgba(244, 108, 108, 0.3);
+  color: #f18b83;
+}
+
+.student-events-page .button-danger:hover:not(:disabled) {
+  background: rgba(244, 108, 108, 0.14);
+  transform: translateY(-1px);
+}
+
+.student-events-page .button-small {
+  min-height: 40px;
+  padding: 8px 16px;
+  font-size: 14px;
+}
+
+.student-events-page .full-width {
+  width: 100%;
+}
+
+.student-events-page .text-action {
+  border: 0;
+  background: none;
+  color: var(--gold, #ffc928);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 5px 0;
+}
+
+.student-events-page .text-action:hover {
+  color: #ffdc6f;
+}
+
+/* BACK BUTTON */
+.student-events-page .back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(17, 18, 20, 0.78);
+  backdrop-filter: blur(8px);
+  color: var(--text-main, #f5f2ea);
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  margin: 0 0 22px;
+  transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.student-events-page .back-button:hover {
+  border-color: var(--gold, #ffc928);
+  color: var(--gold, #ffc928);
+  transform: translateX(-2px);
+}
+
+/* TABS (SAVED / APPLIED / CANCELLED) */
+.student-events-page .tabs {
+  display: flex;
+  gap: 10px;
+  border-bottom: 1px solid var(--border, #292929);
+  margin: 26px 0 28px;
+  overflow-x: auto;
+}
+
+.student-events-page .tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 18px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  background: none;
+  color: var(--text-secondary, #a5a5a5);
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.student-events-page .tabs button:hover {
+  color: var(--text-main, #f5f2ea);
+}
+
+.student-events-page .tabs button.active {
+  border-bottom-color: var(--gold, #ffc928);
+  color: var(--gold, #ffc928);
+}
+
+.student-events-page .tabs button span {
+  font-size: 12px;
+  color: #a5a5a5;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+.student-events-page .tabs button.active span {
+  background: rgba(255, 201, 40, 0.16);
+  color: var(--gold, #ffc928);
+}
+
+/* GLASSMORPHIC SEARCH & FILTER BAR */
+.student-events-page .filter-bar {
+  display: grid;
+  grid-template-columns: minmax(240px, 1.8fr) repeat(3, minmax(150px, 1fr));
+  gap: 12px;
+  margin: 28px 0 36px;
+  padding: 12px;
+  border-radius: 16px;
+  background: rgba(17, 18, 20, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 201, 40, 0.18);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
+}
+
+.student-events-page .filter-bar > label {
+  height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 10px;
+  background: rgba(27, 28, 31, 0.9);
+  color: var(--text-secondary, #a5a5a5);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.student-events-page .filter-bar > label:hover {
+  border-color: rgba(255, 201, 40, 0.38);
+}
+
+.student-events-page .filter-bar > label:focus-within {
+  border-color: var(--gold, #ffc928);
+  box-shadow: 0 0 0 3px rgba(255, 201, 40, 0.14);
+  background: #1f2024;
+}
+
+.student-events-page .filter-icon {
+  color: #8f8d84;
+  flex-shrink: 0;
+  transition: color 0.2s ease;
+}
+
+.student-events-page .filter-bar > label:focus-within .filter-icon {
+  color: var(--gold, #ffc928);
+}
+
+.student-events-page .filter-bar select,
+.student-events-page .search-field input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-main, #f5f2ea);
+  outline: 0;
+  font-family: "Inter", sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.student-events-page .filter-bar select {
+  cursor: pointer;
+}
+
+.student-events-page .filter-bar select option {
+  background: #17181a;
+  color: #f5f2ea;
+}
+
+.student-events-page .search-field input::placeholder {
+  color: var(--text-muted, #858585);
+}
+
+.student-events-page .search-clear {
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #c7c5bd;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.student-events-page .search-clear:hover {
+  background: rgba(255, 201, 40, 0.2);
+  color: var(--gold, #ffc928);
+}
+
+/* EVENT GRID */
+.student-events-page .event-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.student-events-page .student-card-wrap {
+  min-width: 0;
+  transition: transform 0.25s ease;
+}
+
+.student-events-page .student-card-actions {
+  margin-top: 10px;
+}
+
+/* EMPTY, LOADING, ERROR & NOTICE STATES */
+.student-events-page .empty-state {
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 32px;
+  border: 1px dashed rgba(255, 201, 40, 0.22);
+  border-radius: 18px;
+  background: rgba(17, 18, 20, 0.65);
+  backdrop-filter: blur(10px);
+}
+
+.student-events-page .empty-icon {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  color: var(--gold, #ffc928);
+  background: rgba(255, 201, 40, 0.12);
+  border-radius: 50%;
+}
+
+.student-events-page .empty-state h3 {
+  font-size: 24px;
+  font-weight: 700;
+  margin: 16px 0 6px;
+}
+
+.student-events-page .empty-state p {
+  max-width: 440px;
+  color: var(--text-secondary, #a5a5a5);
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 0 0 20px;
+}
+
+.student-events-page .loading-state {
+  min-height: 260px;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  color: var(--text-secondary, #a5a5a5);
+  font-size: 15px;
+}
+
+.student-events-page .loader {
+  height: 28px;
+  width: 28px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 201, 40, 0.18);
+  border-top-color: var(--gold, #ffc928);
+  animation: spin 0.7s linear infinite;
+}
+
+.student-events-page .error-panel {
+  padding: 16px 20px;
+  border: 1px solid rgba(228, 101, 91, 0.28);
+  background: rgba(228, 101, 91, 0.1);
+  border-radius: 12px;
+  color: #f0a49d;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.student-events-page .inline-notice {
+  margin: 16px 0;
+  padding: 12px 14px;
+  background: rgba(255, 201, 40, 0.1);
+  border: 1px solid rgba(255, 201, 40, 0.24);
+  border-radius: 10px;
+  color: #f0d784;
+  font-size: 14px;
+}
+
+/* DETAIL VIEW */
+.student-events-page .detail-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0 0 22px;
+}
+
+.student-events-page .detail-topbar .back-button {
+  margin: 0;
+}
+
+.student-events-page .detail-topbar__status {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.student-events-page .detail-mode-pill,
+.student-events-page .detail-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.student-events-page .detail-mode-pill {
+  background: rgba(17, 18, 20, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 201, 40, 0.22);
+  color: #f5f2ea;
+}
+
+.student-events-page .detail-mode-pill svg {
+  color: #ffc928;
+}
+
+.student-events-page .detail-mode-pill__dot,
+.student-events-page .detail-format-pill__dot,
+.student-events-page .detail-availability__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ffc928;
+  box-shadow: 0 0 10px rgba(255, 201, 40, 0.85);
+  flex-shrink: 0;
+}
+
+.student-events-page .detail-status-pill--success {
+  background: rgba(85, 154, 64, 0.16);
+  border: 1px solid rgba(102, 167, 82, 0.36);
+  color: #9be08a;
+}
+
+.student-events-page .detail-status-pill--danger {
+  background: rgba(210, 85, 75, 0.16);
+  border: 1px solid rgba(210, 85, 75, 0.34);
+  color: #eb9690;
+}
+
+.student-events-page .detail-status-pill--warning {
+  background: rgba(229, 168, 23, 0.16);
+  border: 1px solid rgba(229, 168, 23, 0.32);
+  color: #f4b777;
+}
+
+.student-events-page .detail-status-pill--muted {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #b5b3ac;
+}
+
+.student-events-page .detail-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 350px;
+  grid-template-rows: auto 1fr;
+  gap: 20px 24px;
+  align-items: start;
+}
+
+.student-events-page .detail-hero {
+  grid-column: 1;
+  grid-row: 1;
+  min-height: 350px;
+  padding: 38px 40px;
+  display: flex;
+  align-items: flex-end;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 201, 40, 0.22);
+  overflow: hidden;
+  position: relative;
+  background-color: #080909;
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(8, 9, 9, 0.2) 0%,
+      rgba(8, 9, 9, 0.72) 55%,
+      rgba(8, 9, 9, 0.96) 100%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(8, 9, 9, 0.88) 0%,
+      rgba(8, 9, 9, 0.35) 65%,
+      transparent 100%
+    ),
+    url("https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=1500&q=85");
+  background-position: center;
+  background-size: cover;
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.45);
+}
+
+.student-events-page .detail-hero__content {
+  width: 100%;
+  position: relative;
+  z-index: 1;
+}
+
+.student-events-page .detail-badges {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.student-events-page .detail-category-pill,
+.student-events-page .detail-format-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.student-events-page .detail-category-pill {
+  background: rgba(255, 201, 40, 0.14);
+  border: 1px solid rgba(255, 201, 40, 0.36);
+  color: #ffc928;
+}
+
+.student-events-page .detail-format-pill {
+  background: rgba(17, 18, 20, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #f5f2ea;
+}
+
+.student-events-page .detail-hero h1 {
+  max-width: 740px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: clamp(30px, 4vw, 48px);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+  color: #f5f2ea;
+  margin: 14px 0 12px;
+}
+
+.student-events-page .detail-hero p {
+  max-width: 680px;
+  color: #d4d1c9;
+  font-family: "Inter", sans-serif;
+  line-height: 1.65;
+  font-size: 16px;
+  margin: 0;
+}
+
+.student-events-page .detail-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+  margin-top: 22px;
+}
+
+.student-events-page .detail-meta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 14px;
+  border-radius: 10px;
+  background: rgba(17, 18, 20, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 201, 40, 0.2);
+  color: #f5f2ea;
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.student-events-page .detail-meta-pill svg {
+  color: #ffc928;
+  flex-shrink: 0;
+}
+
+.student-events-page .detail-copy {
+  grid-column: 1;
+  grid-row: 2;
+  margin-top: 0;
+  padding: 30px;
+  border-radius: 20px;
+  background: rgba(17, 18, 20, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.35);
+}
+
+.student-events-page .detail-copy__head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.student-events-page .detail-copy__head .eyebrow {
+  margin-bottom: 2px;
+}
+
+.student-events-page .detail-copy__title {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: #f5f2ea;
+  margin: 0;
+}
+
+.student-events-page .detail-copy__body {
+  color: #d0cdc5;
+  font-family: "Inter", sans-serif;
+  line-height: 1.75;
+  font-size: 16px;
+  white-space: pre-line;
+  margin: 14px 0 0;
+}
+
+.student-events-page .detail-extra {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 22px;
+  margin-top: 26px;
+}
+
+.student-events-page .detail-extra-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: rgba(27, 28, 31, 0.58);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 16px;
+  min-width: 0;
+  transition: border-color 0.22s ease, background 0.22s ease;
+}
+
+.student-events-page .detail-extra-card:hover {
+  border-color: rgba(255, 201, 40, 0.22);
+  background: rgba(27, 28, 31, 0.78);
+}
+
+.student-events-page .detail-extra-card__icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(255, 201, 40, 0.12);
+  border: 1px solid rgba(255, 201, 40, 0.22);
+  color: #ffc928;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.student-events-page .detail-extra-card__info {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+
+.student-events-page .detail-extra-card__info small {
+  color: #a5a5a5;
+  font-family: "Inter", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.student-events-page .detail-extra-card__info strong {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #f5f2ea;
+  overflow-wrap: anywhere;
+}
+
+.student-events-page .detail-aside {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  position: sticky;
+  top: 84px;
+  padding: 28px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 201, 40, 0.25);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 201, 40, 0.08) 0%,
+    rgba(17, 18, 20, 0.88) 42%,
+    rgba(17, 18, 20, 0.94) 100%
+  );
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow:
+    0 20px 52px rgba(0, 0, 0, 0.48),
+    0 0 32px rgba(255, 201, 40, 0.06);
+  overflow: hidden;
+}
+
+.student-events-page .detail-aside::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 20px;
+  right: 20px;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 201, 40, 0.72),
+    transparent
+  );
+  pointer-events: none;
+}
+
+.student-events-page .detail-availability {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-bottom: 14px;
+}
+
+.student-events-page .detail-availability--open {
+  background: rgba(255, 201, 40, 0.14);
+  border: 1px solid rgba(255, 201, 40, 0.34);
+  color: #ffc928;
+}
+
+.student-events-page .detail-availability--success {
+  background: rgba(85, 154, 64, 0.18);
+  border: 1px solid rgba(102, 167, 82, 0.36);
+  color: #9be08a;
+}
+
+.student-events-page .detail-availability--muted {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #b5b3ac;
+}
+
+.student-events-page .detail-availability--danger {
+  background: rgba(210, 85, 75, 0.16);
+  border: 1px solid rgba(210, 85, 75, 0.34);
+  color: #eb9690;
+}
+
+.student-events-page .detail-aside h2 {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+  color: #f5f2ea;
+  margin: 0 0 10px;
+}
+
+.student-events-page .detail-aside p {
+  color: #a5a5a5;
+  font-family: "Inter", sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 0 0 22px;
+}
+
+.student-events-page .detail-aside .button {
+  min-height: 48px;
+}
+
+.student-events-page .detail-aside .button + .button {
+  margin-top: 10px;
+}
+
+/* MODAL & FORM CONTROLS */
+.student-events-page.modal-backdrop,
+.student-events-page .modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  overflow-y: auto;
+  background: rgba(8, 9, 9, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  animation: fade-in 0.2s ease;
+}
+
+.student-events-page .modal-card {
+  width: min(520px, 100%);
+  max-height: 88vh;
+  overflow-y: auto;
+  position: relative;
+  background: linear-gradient(
+    160deg,
+    rgba(20, 22, 24, 0.97) 0%,
+    rgba(11, 12, 13, 0.99) 100%
+  );
+  border: 1px solid rgba(255, 201, 40, 0.28);
+  border-radius: 20px;
+  padding: 32px;
+  box-shadow:
+    0 24px 80px rgba(0, 0, 0, 0.74),
+    0 0 36px rgba(255, 201, 40, 0.08);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 201, 40, 0.35) rgba(255, 255, 255, 0.04);
+  animation: fade-up 0.24s ease;
+}
+
+.student-events-page .modal-card::-webkit-scrollbar {
+  width: 6px;
+}
+
+.student-events-page .modal-card::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 999px;
+}
+
+.student-events-page .modal-card::-webkit-scrollbar-thumb {
+  background: rgba(255, 201, 40, 0.35);
+  border-radius: 999px;
+}
+
+.student-events-page .modal-card::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 201, 40, 0.55);
+}
+
+.student-events-page .modal-card--wide {
+  width: min(780px, 92vw);
+  max-height: 88vh;
+  padding: 32px 36px;
+  border-radius: 20px;
+}
+
+.student-events-page .modal-close {
+  position: absolute;
+  right: 22px;
+  top: 22px;
+  width: 38px;
+  height: 38px;
+  border: 1.5px solid #ffc928;
+  background: rgba(255, 201, 40, 0.08);
+  border-radius: 10px;
+  color: #ffc928;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.22s ease, transform 0.22s ease;
+}
+
+.student-events-page .modal-close:hover {
+  background: rgba(255, 201, 40, 0.2);
+  transform: rotate(90deg);
+}
+
+.student-events-page .modal-header {
+  padding-right: 48px;
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.student-events-page .modal-header .eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  margin-bottom: 6px;
+}
+
+.student-events-page .modal-card h2 {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: #f5f2ea;
+  margin: 0 0 6px;
+}
+
+.student-events-page .modal-header p,
+.student-events-page .modal-card > p {
+  color: #a5a5a5;
+  font-family: "Inter", sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.student-events-page .form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 20px;
+}
+
+.student-events-page .field {
+  min-width: 0;
+  display: grid;
+  gap: 7px;
+  color: #f5f2ea;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  margin-bottom: 0;
+}
+
+.student-events-page .field-wide {
+  grid-column: 1 / -1;
+}
+
+.student-events-page .field input,
+.student-events-page .field select,
+.student-events-page .field textarea {
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  background: #16171a;
+  color: #f5f2ea;
+  font-family: "Inter", sans-serif;
+  font-size: 14.5px;
+  font-weight: 500;
+  letter-spacing: normal;
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.student-events-page .field input,
+.student-events-page .field select {
+  height: 44px;
+  padding: 0 14px;
+}
+
+.student-events-page .field textarea {
+  padding: 11px 14px;
+  line-height: 1.55;
+  min-height: 84px;
+  resize: vertical;
+}
+
+.student-events-page .field input::placeholder,
+.student-events-page .field textarea::placeholder {
+  color: #7c7b75;
+}
+
+.student-events-page .field select option {
+  background: #16171a;
+  color: #f5f2ea;
+}
+
+.student-events-page .field input:focus,
+.student-events-page .field select:focus,
+.student-events-page .field textarea:focus {
+  background: #1b1c20;
+  border-color: rgba(255, 201, 40, 0.6);
+  box-shadow: 0 0 0 3px rgba(255, 201, 40, 0.14);
+  outline: 0;
+}
+
+.student-events-page .modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* RESPONSIVE BREAKPOINTS (SYNCED WITH HOMEPAGE.CSS) */
+@media (max-width: 1100px) {
+  .student-events-page .event-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .student-events-page .filter-bar {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .student-events-page .filter-bar .search-field {
+    grid-column: 1 / -1;
+  }
+
+  .student-events-page .detail-layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    gap: 18px;
+  }
+
+  .student-events-page .detail-hero,
+  .student-events-page .detail-copy,
+  .student-events-page .detail-aside {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .student-events-page .detail-aside {
+    position: static;
+  }
+}
+
+@media (max-width: 820px) {
+  .student-events-page .detail-hero {
+    min-height: 290px;
+    padding: 28px 26px;
+  }
+
+  .student-events-page .detail-extra {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .student-events-page .event-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .student-events-page .filter-bar {
+    grid-template-columns: 1fr;
+    padding: 10px;
+    gap: 10px;
+  }
+
+  .student-events-page .page-heading h1 {
+    font-size: 32px;
+  }
+
+  .student-events-page .page-heading p {
+    font-size: 15px;
+  }
+
+  .student-events-page .tabs {
+    gap: 4px;
+  }
+
+  .student-events-page .tabs button {
+    padding: 11px 12px;
+    font-size: 14px;
+  }
+
+  .student-events-page .detail-hero {
+    min-height: 260px;
+    padding: 22px 18px;
+  }
+
+  .student-events-page .detail-hero h1 {
+    font-size: 28px;
+  }
+
+  .student-events-page .detail-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .student-events-page .detail-copy {
+    padding: 22px 18px;
+  }
+
+  .student-events-page .detail-aside {
+    padding: 22px 18px;
+  }
+
+  .student-events-page .detail-extra {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 640px) {
+  .student-events-page.modal-backdrop,
+  .student-events-page .modal-backdrop {
+    align-items: flex-start;
+    justify-content: center;
+    padding: 20px 14px 28px;
+  }
+
+  .student-events-page .modal-card,
+  .student-events-page .modal-card--wide {
+    width: 100%;
+    max-height: calc(100dvh - 48px);
+    padding: 22px 18px;
+    border-radius: 18px;
+    margin: 0;
+  }
+
+  .student-events-page .modal-close {
+    top: 16px;
+    right: 16px;
+  }
+
+  .student-events-page .modal-header {
+    padding-right: 46px;
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+  }
+
+  .student-events-page .modal-card h2 {
+    font-size: 24px;
+  }
+
+  .student-events-page .form-grid {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
+  .student-events-page .field-wide {
+    grid-column: auto;
+  }
+
+  .student-events-page .modal-actions {
+    flex-direction: column-reverse;
+    gap: 10px;
+    margin-top: 18px;
+    padding-top: 14px;
+  }
+
+  .student-events-page .modal-actions .button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .student-events-page .kyc-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .student-events-page.modal-backdrop,
+  .student-events-page .modal-backdrop,
+  .student-events-page .modal-card {
+    animation: none !important;
+  }
+
+  .student-events-page .back-button,
+  .student-events-page .detail-extra-card,
+  .student-events-page .modal-close,
+  .student-events-page .button {
+    transition: none !important;
+  }
+}

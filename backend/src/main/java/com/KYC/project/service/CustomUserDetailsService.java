@@ -10,20 +10,18 @@ import org.springframework.stereotype.Service;
 
 @Service
 public class CustomUserDetailsService implements UserDetailsService {
-    private UserRepository userRepository;
+    private final UserRepository userRepository;
+
     public CustomUserDetailsService(UserRepository userRepository) {
         this.userRepository = userRepository;
     }
 
-
     @Override
     public UserDetails loadUserByUsername(String username)
             throws UsernameNotFoundException {
-        User user=userRepository.findByusername(username)
-                .orElseThrow(
-                        ()-> new UsernameNotFoundException(
-                        "User Not Found"
-                ));
-return new CustomUserDetails(user);
+        User user = userRepository.findByusername(username)
+                .or(() -> userRepository.findByEmail(username))
+                .orElseThrow(() -> new UsernameNotFoundException("User Not Found"));
+        return new CustomUserDetails(user);
     }
 }

@@ -14,31 +14,31 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 public class EventCreateDTO {
 
-    @NotBlank(message = "Event name is required")
-    @Size(max = 100)
+//    @NotBlank(message = "Event name is required")
+//    @Size(max = 100)
     private String name;
 
-    @NotBlank(message = "Description is required")
+//    @NotBlank(message = "Description is required")
     private String description;
 
-    @Size(max = 200)
+//    @Size(max = 200)
     private String shortDescription;
 
-    @NotNull(message = "Event type is required")
+//    @NotNull(message = "Event type is required")
     private EventType eventType;
 
-    @NotBlank(message = "Location is required")
+//    @NotBlank(message = "Location is required")
     private String location;
 
-    @NotNull(message = "Start time is required")
+//    @NotNull(message = "Start time is required")
     private LocalDateTime startTime;
 
-    @NotNull(message = "End time is required")
+//    @NotNull(message = "End time is required")
     private LocalDateTime endTime;
 
-    @NotNull(message = "Registration deadline is required")
+//    @NotNull(message = "Registration deadline is required")
     private LocalDateTime registerDeadline;
 
-    @NotNull(message = "Event mode is required")
+//    @NotNull(message = "Event mode is required")
     private Modes mode;
 }

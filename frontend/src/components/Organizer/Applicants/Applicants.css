@@ -1,0 +1,726 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap");
+
+/* =========================================
+   KNOWYOURCAMPUS - EVENT APPLICANTS TABLE
+   Black + Sunshine Gold Glassmorphic Theme
+========================================= */
+
+.organizer-applicants-page {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #f5f2ea;
+  line-height: 1.6;
+}
+
+.organizer-applicants-page h1,
+.organizer-applicants-page h2,
+.organizer-applicants-page h3,
+.organizer-applicants-page th {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  letter-spacing: -0.025em;
+}
+
+.organizer-applicants-page h1,
+.organizer-applicants-page h2,
+.organizer-applicants-page h3 {
+  margin: 0;
+}
+
+/* SMOOTH SCROLL REVEAL */
+.organizer-applicants-page .kyc-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.organizer-applicants-page .kyc-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* BACK BUTTON */
+.organizer-applicants-page .back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(17, 18, 20, 0.78);
+  backdrop-filter: blur(8px);
+  color: #f5f2ea;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  margin: 0 0 22px;
+  transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.organizer-applicants-page .back-button:hover {
+  border-color: #ffc928;
+  color: #ffc928;
+  transform: translateX(-2px);
+}
+
+/* HEADER & SUMMARY BAR */
+.organizer-applicants-page .applicants-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.organizer-applicants-page .applicants-header__main {
+  min-width: 0;
+}
+
+.organizer-applicants-page .eyebrow {
+  display: inline-block;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ffc928;
+  margin-bottom: 10px;
+}
+
+.organizer-applicants-page .applicants-header h1 {
+  font-size: clamp(30px, 4vw, 44px);
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 12px;
+}
+
+.organizer-applicants-page .applicants-event-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.organizer-applicants-page .meta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: rgba(17, 18, 20, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #c8c5bd;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.organizer-applicants-page .meta-pill svg {
+  color: #ffc928;
+  flex-shrink: 0;
+}
+
+.organizer-applicants-page .applicants-summary-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px;
+  border-radius: 16px;
+  background: rgba(17, 18, 20, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 201, 40, 0.28);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  flex-shrink: 0;
+}
+
+.organizer-applicants-page .summary-pill__icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: rgba(255, 201, 40, 0.14);
+  border: 1px solid rgba(255, 201, 40, 0.28);
+  color: #ffc928;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.organizer-applicants-page .summary-pill__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.organizer-applicants-page .summary-pill__text strong {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  color: #ffc928;
+  font-variant-numeric: tabular-nums;
+}
+
+.organizer-applicants-page .summary-pill__text span {
+  font-size: 12px;
+  font-weight: 600;
+  color: #a5a5a5;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* GLASSMORPHIC SEARCH & FILTER BAR */
+.organizer-applicants-page .applicants-filter-bar {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) 220px;
+  gap: 12px;
+  margin-bottom: 22px;
+  padding: 12px;
+  border-radius: 16px;
+  background: rgba(17, 18, 20, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 201, 40, 0.18);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.36);
+}
+
+.organizer-applicants-page .applicants-filter-bar > label {
+  height: 46px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 10px;
+  background: rgba(27, 28, 31, 0.85);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.organizer-applicants-page .applicants-filter-bar > label:hover {
+  border-color: rgba(255, 201, 40, 0.36);
+}
+
+.organizer-applicants-page .applicants-filter-bar > label:focus-within {
+  border-color: #ffc928;
+  box-shadow: 0 0 0 3px rgba(255, 201, 40, 0.14);
+  background: #1f2024;
+}
+
+.organizer-applicants-page .filter-icon {
+  color: #8f8d84;
+  flex-shrink: 0;
+  transition: color 0.2s ease;
+}
+
+.organizer-applicants-page .applicants-filter-bar > label:focus-within .filter-icon {
+  color: #ffc928;
+}
+
+.organizer-applicants-page .search-field input,
+.organizer-applicants-page .filter-select-wrap select {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: #f5f2ea;
+  outline: 0;
+  font-family: "Inter", sans-serif;
+  font-size: 14.5px;
+  font-weight: 500;
+}
+
+.organizer-applicants-page .filter-select-wrap select {
+  cursor: pointer;
+}
+
+.organizer-applicants-page .filter-select-wrap select option {
+  background: #16171a;
+  color: #f5f2ea;
+}
+
+.organizer-applicants-page .search-field input::placeholder {
+  color: #858585;
+}
+
+.organizer-applicants-page .search-clear {
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #c7c5bd;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.organizer-applicants-page .search-clear:hover {
+  background: rgba(255, 201, 40, 0.2);
+  color: #ffc928;
+}
+
+/* APPLICANTS OUTER GLASS CARD */
+.organizer-applicants-page .applicants-card {
+  padding: 26px;
+  border-radius: 20px;
+  background: rgba(17, 18, 20, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.4);
+}
+
+.organizer-applicants-page .section-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.organizer-applicants-page .section-row__title h2 {
+  font-size: 21px;
+  font-weight: 700;
+  color: #f5f2ea;
+  margin-bottom: 2px;
+}
+
+.organizer-applicants-page .section-row__title p {
+  margin: 0;
+  font-size: 14px;
+  color: #a5a5a5;
+}
+
+.organizer-applicants-page .section-row__right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.organizer-applicants-page .text-action {
+  border: 0;
+  background: none;
+  color: #ffc928;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 4px 0;
+}
+
+.organizer-applicants-page .text-action:hover {
+  color: #ffdc6f;
+}
+
+.organizer-applicants-page .count-badge {
+  min-width: 36px;
+  height: 36px;
+  padding: 0 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 201, 40, 0.3);
+  background: rgba(255, 201, 40, 0.12);
+  border-radius: 999px;
+  color: #ffc928;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* =========================================
+   PREMIUM DESKTOP TABLE (> 760px)
+========================================= */
+
+.organizer-applicants-page .applicants-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 18px;
+  background: rgba(17, 18, 20, 0.85);
+  border: 1px solid rgba(255, 201, 40, 0.2);
+}
+
+.organizer-applicants-page .applicants-table {
+  width: 100%;
+  min-width: 820px;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 14px;
+}
+
+.organizer-applicants-page .applicants-table thead th {
+  background: rgba(27, 28, 31, 0.9);
+  color: #ffc928;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 15px 18px;
+  border-bottom: 1px solid rgba(255, 201, 40, 0.2);
+  white-space: nowrap;
+}
+
+.organizer-applicants-page .applicants-table tbody tr {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  transition: background 0.18s ease;
+}
+
+.organizer-applicants-page .applicants-table tbody tr:last-child {
+  border-bottom: 0;
+}
+
+.organizer-applicants-page .applicants-table tbody tr:hover {
+  background: rgba(255, 201, 40, 0.04);
+}
+
+.organizer-applicants-page .applicants-table tbody td {
+  padding: 15px 18px;
+  color: #e4e2da;
+  vertical-align: top;
+  line-height: 1.5;
+}
+
+/* TABLE CELLS */
+.organizer-applicants-page .student-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 210px;
+}
+
+.organizer-applicants-page .applicant-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: rgba(255, 201, 40, 0.12);
+  border: 1px solid rgba(255, 201, 40, 0.28);
+  color: #ffc928;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.organizer-applicants-page .student-cell__info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.organizer-applicants-page .student-cell__name {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #f5f2ea;
+}
+
+.organizer-applicants-page .student-cell__email {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #a5a5a5;
+  font-size: 13px;
+  text-decoration: none;
+  word-break: break-all;
+  transition: color 0.2s ease;
+}
+
+.organizer-applicants-page .student-cell__email svg {
+  color: #ffc928;
+  flex-shrink: 0;
+}
+
+.organizer-applicants-page .student-cell__email:hover {
+  color: #ffc928;
+  text-decoration: underline;
+}
+
+.organizer-applicants-page .student-cell__muted {
+  color: #858585;
+  font-size: 13px;
+}
+
+.organizer-applicants-page .cell-phone {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.organizer-applicants-page .phone-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #d6d3cb;
+  font-size: 13.5px;
+}
+
+.organizer-applicants-page .phone-text svg {
+  color: #ffc928;
+  flex-shrink: 0;
+}
+
+.organizer-applicants-page .college-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 165px;
+}
+
+.organizer-applicants-page .college-cell__name {
+  color: #e4e2da;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.organizer-applicants-page .year-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(255, 201, 40, 0.12);
+  border: 1px solid rgba(255, 201, 40, 0.26);
+  color: #ffc928;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.organizer-applicants-page .cell-reason {
+  min-width: 230px;
+  max-width: 340px;
+}
+
+.organizer-applicants-page .reason-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.organizer-applicants-page .reason-text {
+  margin: 0;
+  color: #c8c5bd;
+  font-size: 13.5px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.organizer-applicants-page .reason-text.is-clamped {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.organizer-applicants-page .reason-toggle {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: #ffc928;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.organizer-applicants-page .reason-toggle:hover {
+  text-decoration: underline;
+}
+
+.organizer-applicants-page .cell-status {
+  white-space: nowrap;
+}
+
+.organizer-applicants-page .reg-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(52, 211, 153, 0.34);
+  color: #9be08a;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* EMPTY, BUSY & ERROR STATES */
+.organizer-applicants-page .empty-inline {
+  padding: 40px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border: 1px dashed rgba(255, 201, 40, 0.22);
+  border-radius: 16px;
+  background: rgba(27, 28, 31, 0.4);
+}
+
+.organizer-applicants-page .empty-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: rgba(255, 201, 40, 0.12);
+  border: 1px solid rgba(255, 201, 40, 0.24);
+  color: #ffc928;
+  display: grid;
+  place-items: center;
+  margin-bottom: 14px;
+}
+
+.organizer-applicants-page .empty-inline h3 {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.organizer-applicants-page .empty-inline p {
+  font-size: 14px;
+  color: #a5a5a5;
+  margin: 0;
+  max-width: 400px;
+}
+
+.organizer-applicants-page .loading-state {
+  min-height: 280px;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  color: #a5a5a5;
+  font-size: 15px;
+}
+
+.organizer-applicants-page .loader {
+  height: 28px;
+  width: 28px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 201, 40, 0.18);
+  border-top-color: #ffc928;
+  animation: spin 0.7s linear infinite;
+}
+
+.organizer-applicants-page .error-panel {
+  padding: 16px 20px;
+  border: 1px solid rgba(228, 101, 91, 0.3);
+  background: rgba(228, 101, 91, 0.1);
+  border-radius: 12px;
+  color: #f0a49d;
+  font-size: 14px;
+}
+
+/* =========================================
+   RESPONSIVE MOBILE STACKED CARDS (<= 760px)
+========================================= */
+
+@media (max-width: 760px) {
+  .organizer-applicants-page .applicants-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .organizer-applicants-page .applicants-filter-bar {
+    grid-template-columns: 1fr;
+    padding: 10px;
+  }
+
+  .organizer-applicants-page .applicants-card {
+    padding: 20px 16px;
+  }
+
+  .organizer-applicants-page .applicants-table-wrap {
+    overflow-x: visible;
+    border-radius: 16px;
+  }
+
+  .organizer-applicants-page .applicants-table,
+  .organizer-applicants-page .applicants-table tbody {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .organizer-applicants-page .applicants-table thead {
+    display: none;
+  }
+
+  .organizer-applicants-page .applicants-table tbody tr {
+    display: block;
+    padding: 16px;
+    border-bottom: 1px solid rgba(255, 201, 40, 0.16);
+  }
+
+  .organizer-applicants-page .applicants-table tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .organizer-applicants-page .applicants-table tbody td {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 8px 0;
+    border: 0;
+    min-width: 0;
+    max-width: none;
+    white-space: normal;
+  }
+
+  .organizer-applicants-page .applicants-table tbody td::before {
+    content: attr(data-label);
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #ffc928;
+  }
+
+  .organizer-applicants-page .student-cell,
+  .organizer-applicants-page .college-cell {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .organizer-applicants-page .applicants-header h1 {
+    font-size: 30px;
+  }
+
+  .organizer-applicants-page .applicants-summary-pill {
+    width: 100%;
+  }
+
+  .organizer-applicants-page .section-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .organizer-applicants-page .section-row__right {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .organizer-applicants-page .kyc-reveal,
+  .organizer-applicants-page .back-button,
+  .organizer-applicants-page .applicants-table tbody tr {
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

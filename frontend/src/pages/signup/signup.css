@@ -1,0 +1,105 @@
+.signup-perks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 480px;
+  width: 100%;
+  margin-top: 4px;
+}
+
+.signup-perk-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(17, 18, 20, 0.72);
+  border: 1px solid rgba(255, 201, 40, 0.16);
+  backdrop-filter: blur(10px);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--auth-heading);
+  text-align: left;
+}
+
+.signup-perk-pill svg {
+  color: var(--auth-gold);
+  flex-shrink: 0;
+}
+
+/* ROLE SELECTOR CARDS */
+.role-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.role-option {
+  padding: 12px 14px;
+  background: var(--auth-input);
+  border: 1px solid var(--auth-border);
+  border-radius: 12px;
+  color: var(--auth-muted);
+  cursor: pointer;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.22s ease;
+}
+
+.role-option__icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.05);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: background 0.22s ease, color 0.22s ease;
+}
+
+.role-option__text strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--auth-heading);
+}
+
+.role-option__text span {
+  display: block;
+  font-size: 11px;
+  color: var(--auth-muted);
+  margin-top: 1px;
+}
+
+.role-option:hover {
+  border-color: rgba(255, 201, 40, 0.5);
+}
+
+.role-option.active {
+  background: rgba(255, 201, 40, 0.11);
+  border-color: var(--auth-gold);
+  box-shadow: 0 0 0 3px rgba(255, 201, 40, 0.09);
+}
+
+.role-option.active .role-option__icon {
+  background: var(--auth-gold);
+  color: #080909;
+}
+
+.role-option.active .role-option__text strong {
+  color: var(--auth-gold);
+}
+
+@media (max-width: 960px) {
+  .signup-perks {
+    display: none;
+  }
+}
+
+@media (max-width: 440px) {
+  .role-options {
+    grid-template-columns: 1fr;
+  }
+}
