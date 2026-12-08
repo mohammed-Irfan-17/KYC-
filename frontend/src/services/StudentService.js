@@ -1,6 +1,6 @@
 import { getToken } from "./AuthService";
-
-const STUDENT_API = "http://localhost:8080/student";
+const BASE_URL = import.meta.env.VITE_API_BASE_URL;
+const STUDENT_API = `${BASE_URL}/student`;
 
 const authHeaders = (includeJson = false) => {
   const headers = {

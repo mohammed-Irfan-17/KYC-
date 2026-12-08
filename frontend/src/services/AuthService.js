@@ -1,4 +1,5 @@
-const AUTH_API = "http://localhost:8080/auth";
+const BASE_URL = import.meta.env.VITE_API_BASE_URL;
+const AUTH_API = `${BASE_URL}/auth`;
 
 const parseErrorMessage = async (response, fallbackMessage) => {
   const contentType = response.headers.get("content-type") || "";

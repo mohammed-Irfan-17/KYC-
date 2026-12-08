@@ -1,7 +1,6 @@
 import { getToken } from "./AuthService";
-
-const ORGANIZER_API = "http://localhost:8080/organizer";
-
+const BASE_URL = import.meta.env.VITE_API_BASE_URL;
+const ORGANIZER_API = `${BASE_URL}/organizer`;
 const authHeaders = (includeJson = false) => {
     const headers = {
         Authorization: `Bearer ${getToken()}`,

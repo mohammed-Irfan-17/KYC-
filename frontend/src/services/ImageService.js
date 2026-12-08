@@ -1,8 +1,9 @@
 import { getToken } from "./AuthService";
 
-const PROFILE_IMAGE_API = "http://localhost:8080/profile/image";
-const EVENT_IMAGE_API = "http://localhost:8080/organizer/events";
+const BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
+const PROFILE_IMAGE_API = `${BASE_URL}/profile/image`;
+const EVENT_IMAGE_API = `${BASE_URL}/organizer/events`;
 const authHeaders = () => ({
   Authorization: `Bearer ${getToken()}`,
 });
