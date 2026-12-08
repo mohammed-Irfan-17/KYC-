@@ -1,6 +1,6 @@
 import { useState } from "react";
 import "../Auth/Auth.css"
-import "./Signup.css";
+import "./signup.css";
 
 import { registerUser } from "../../services/AuthService";
 import { useToast } from "../../components/common/ToastProvider/ToastProvider";
