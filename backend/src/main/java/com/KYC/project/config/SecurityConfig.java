@@ -149,24 +149,29 @@ public class SecurityConfig {
 
         return decoder;
     }
-//    CORS configutration
+
+// CORS Configuration
 @Bean
 public CorsConfigurationSource corsConfigurationSource() {
 
     CorsConfiguration configuration = new CorsConfiguration();
 
+    // Allow your deployed Vercel frontend
     configuration.setAllowedOrigins(
             List.of("https://knowyourcampus-three.vercel.app")
     );
 
+    // Allowed HTTP methods
     configuration.setAllowedMethods(
             List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS")
     );
 
+    // Allowed request headers
     configuration.setAllowedHeaders(
-            List.of("Authorization", "Content-Type", "Accept")
+            List.of("*")
     );
 
+    // JWT is sent through Authorization header, not cookies
     configuration.setAllowCredentials(false);
 
     configuration.setMaxAge(3600L);
